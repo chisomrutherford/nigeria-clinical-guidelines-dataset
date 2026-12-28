@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+type: dataset
+title: "NSTG 2022 Structured Clinical Dataset"
+authors:
+  - given-names: Chisom
+    family-names: Rutherford
+date-released: 2026-03-22
+license: CC-BY-4.0
+repository-code: "https://github.com/chisomrutherford/nigeria-clinical-guidelines-dataset"
+url: "https://huggingface.co/datasets/chisomrutherford/nigeria-clinical-guidelines-dataset"

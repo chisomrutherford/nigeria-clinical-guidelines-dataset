@@ -18,6 +18,31 @@ The dataset is derived from the Nigeria Standard Treatment Guidelines (NSTG) 202
 
 The data was created using a clinician-supervised pipeline that involved optical character recognition (OCR), followed by manual curation, and subsequent structuring using a large language model. 
 
+## Quick Start
+
+```bash
+git clone https://github.com/chisomrutherford/nigeria-clinical-guidelines-dataset
+cd nigeria-clinical-guidelines-dataset
+```
+
+```python
+import json
+from pathlib import Path
+
+conditions = [
+    json.loads(p.read_text(encoding="utf-8"))
+    for p in sorted(Path("processed_json").glob("*.json"))
+]
+print(len(conditions))  # 270
+
+asthma = next(c for c in conditions if c["condition_name"] == "Bronchial Asthma")
+print(asthma["treatment"]["drug"])
+```
+
+The dataset is also on [Hugging Face](https://huggingface.co/datasets/chisomrutherford/nigeria-clinical-guidelines-dataset).
+
+---
+
 ## Schema
 
 Each JSON file follows this structure:
@@ -118,6 +143,8 @@ This dataset reflects treatment recommendations from a Nigerian national guideli
 This dataset is released under the **Creative Commons Attribution 4.0 International (CC BY 4.0)** license.
 
 You are free to use, share, and adapt this dataset for any purpose, including commercial use, provided appropriate credit is given.
+
+To cite it, use the "Cite this repository" button on GitHub or see [CITATION.cff](CITATION.cff).
 
 ---
 
